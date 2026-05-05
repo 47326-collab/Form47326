@@ -181,11 +181,16 @@ export const SubmissionsClient: React.FC = () => {
                 filtered.map((d) => (
                   <tr
                     key={d._id}
-                    className="hover:bg-gray-50 transition-colors group"
+                    onClick={() => setSelected(d)}
+                    className="hover:bg-gray-50 transition-colors group cursor-pointer"
                   >
                     <td className="px-6 py-4">
                       <button
-                        onClick={() => setSelected(d)}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelected(d);
+                        }}
                         className="font-bold text-black block tracking-tight text-left"
                       >
                         {d.fullName || "N/A"}
