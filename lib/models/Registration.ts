@@ -12,6 +12,7 @@ const RegistrationSchema = new Schema(
     fileName: { type: String },
     fileType: { type: String },
     fileData: { type: Buffer },
+    fileUrl: { type: String },
   },
   { timestamps: true },
 );

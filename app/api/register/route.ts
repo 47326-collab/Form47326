@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import Registration from "@/lib/models/Registration";
+import { uploadBase64ToDrive } from "@/lib/googleDrive";
 
 export async function POST(request: Request) {
   try {
@@ -27,7 +28,21 @@ export async function POST(request: Request) {
 
     await connectToDatabase();
 
-    const buffer = Buffer.from(body.fileData, "base64");
+    let fileUrl = undefined;
+    let fileBuffer = undefined;
+    if (body.fileData) {
+      try {
+        const up = await uploadBase64ToDrive(
+          body.fileData,
+          body.fileName || `upload-${Date.now()}`,
+          body.fileType || "image/png",
+        );
+        fileUrl = up.link;
+      } catch (e) {
+        console.warn("Drive upload failed, saving to DB", e);
+        fileBuffer = Buffer.from(body.fileData, "base64");
+      }
+    }
 
     const doc = await Registration.create({
       email: body.email,
@@ -39,7 +54,8 @@ export async function POST(request: Request) {
       interest_sourcing: !!body.interest_sourcing,
       fileName: body.fileName,
       fileType: body.fileType,
-      fileData: buffer,
+      fileData: fileBuffer,
+      fileUrl,
     });
 
     return NextResponse.json({ ok: true, id: doc._id });
