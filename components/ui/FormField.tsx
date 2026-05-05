@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { CheckCircleIcon, XCircleIcon, ExclamationCircleIcon } from './Icons';
+import React from "react";
+import { CheckCircleIcon, ExclamationCircleIcon } from "./Icons";
 
 interface FormFieldProps {
   id: string;
@@ -22,7 +22,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   hasError = false,
   errorMessage,
   children,
-  className = '',
+  className = "",
 }) => {
   return (
     <div
@@ -36,17 +36,12 @@ export const FormField: React.FC<FormFieldProps> = ({
           className="text-[13px] font-semibold text-[#111827] tracking-wide"
         >
           {label}
-          {required && <span className="text-[#0d5c63] ml-0.5">*</span>}
+          {required && <span className="text-red-600 ml-0.5">*</span>}
         </label>
         <div className="w-5 h-5 flex items-center justify-center">
           {isValid && (
             <span className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
               <CheckCircleIcon className="w-3 h-3 text-emerald-600" />
-            </span>
-          )}
-          {hasError && (
-            <span className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center">
-              <XCircleIcon className="w-3 h-3 text-red-600" />
             </span>
           )}
         </div>
@@ -56,7 +51,7 @@ export const FormField: React.FC<FormFieldProps> = ({
 
       <div
         className={`flex items-center gap-1.5 text-[12px] text-red-700 overflow-hidden transition-all duration-200 ${
-          hasError ? 'max-h-6 opacity-100' : 'max-h-0 opacity-0'
+          hasError ? "max-h-6 opacity-100" : "max-h-0 opacity-0"
         }`}
         role="alert"
         aria-live="polite"
