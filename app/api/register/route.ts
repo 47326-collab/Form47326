@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import Registration from "@/lib/models/Registration";
-import { uploadBase64ToDrive } from "@/lib/googleDrive";
+import { uploadBase64ToCloudinary } from "@/lib/cloudinary";
 
 export async function POST(request: Request) {
   try {
@@ -32,14 +32,14 @@ export async function POST(request: Request) {
     let fileBuffer = undefined;
     if (body.fileData) {
       try {
-        const up = await uploadBase64ToDrive(
+        const up = await uploadBase64ToCloudinary(
           body.fileData,
           body.fileName || `upload-${Date.now()}`,
           body.fileType || "image/png",
         );
         fileUrl = up.link;
       } catch (e) {
-        console.warn("Drive upload failed, saving to DB", e);
+        console.warn("Cloudinary upload failed, saving to DB", e);
         fileBuffer = Buffer.from(body.fileData, "base64");
       }
     }

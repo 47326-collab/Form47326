@@ -1,28 +1,48 @@
 "use client";
 import React from "react";
 import { usePathname } from "next/navigation";
-import { HomeIcon, UsersIcon, FileTextIcon, ShieldIcon, LogOutIcon } from "@/components/ui/Icons";
+import {
+  HomeIcon,
+  UsersIcon,
+  FileTextIcon,
+  LogOutIcon,
+} from "@/components/ui/Icons";
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
-  
+
   const navItems = [
-    { name: "Dashboard", href: "/admin/dashboard", icon: <HomeIcon className="w-5 h-5" /> },
-    { name: "Registered Users", href: "/admin/submissions", icon: <UsersIcon className="w-5 h-5" /> },
-    { name: "User Responses", href: "/admin/responses", icon: <FileTextIcon className="w-5 h-5" /> },
-    { name: "Commodities", href: "#", icon: <ShieldIcon className="w-5 h-5" /> },
-    { name: "Settings", href: "#", icon: <ShieldIcon className="w-5 h-5" /> },
+    {
+      name: "Dashboard",
+      href: "/admin/dashboard",
+      icon: <HomeIcon className="w-5 h-5" />,
+    },
+    {
+      name: "Registered Users",
+      href: "/admin/submissions",
+      icon: <UsersIcon className="w-5 h-5" />,
+    },
+    {
+      name: "User Responses",
+      href: "/admin/responses",
+      icon: <FileTextIcon className="w-5 h-5" />,
+    },
   ];
 
   return (
     <aside className="w-[260px] h-screen bg-white text-black flex flex-col border-r border-gray-200 shrink-0">
       <div className="px-6 py-6 border-b border-gray-200">
-        <div className="text-[22px] font-bold text-black tracking-tight">Water Mark</div>
+        <div className="text-[22px] font-bold text-black tracking-tight">
+          Water Mark
+        </div>
       </div>
 
       <nav className="flex flex-col gap-1 px-4 py-6">
         {navItems.map((item) => {
-          const isActive = pathname === item.href || (item.name === "Registered Users" && pathname?.includes("/admin/submissions"));
+          const isActive =
+            pathname === item.href ||
+            (item.name === "Registered Users" &&
+              pathname?.includes("/admin/submissions"));
           return (
             <a key={item.name} href={item.href} className="no-underline">
               <div
