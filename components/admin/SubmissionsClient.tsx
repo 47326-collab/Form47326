@@ -7,7 +7,6 @@ export const SubmissionsClient: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [educationFilter, setEducationFilter] = useState("");
-  const [professionFilter, setProfessionFilter] = useState("");
   const [todayOnly, setTodayOnly] = useState(false);
 
   useEffect(() => {
@@ -21,24 +20,19 @@ export const SubmissionsClient: React.FC = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const educations = useMemo(
-    () => Array.from(new Set(data.map((d) => d.education).filter(Boolean))),
-    [data],
-  );
-  const professions = useMemo(
-    () => Array.from(new Set(data.map((d) => d.profession).filter(Boolean))),
-    [data],
-  );
+  // Fixed education levels (matches RegistrationForm options)
+  const educationsList = [
+    "High School",
+    "Bachelor's",
+    "Master's",
+    "PhD",
+    "Other",
+  ];
 
   const filtered = useMemo(() => {
     return data.filter((d) => {
       if (educationFilter && d.education !== educationFilter) return false;
-      if (
-        professionFilter &&
-        d.profession &&
-        !d.profession.toLowerCase().includes(professionFilter.toLowerCase())
-      )
-        return false;
+      // profession filter removed per request
       if (todayOnly) {
         const created = new Date(d.createdAt);
         const now = new Date();
@@ -58,7 +52,7 @@ export const SubmissionsClient: React.FC = () => {
       }
       return true;
     });
-  }, [data, search, educationFilter, professionFilter, todayOnly]);
+  }, [data, search, educationFilter, todayOnly]);
 
   return (
     <div className="max-w-[1200px] mx-auto">
@@ -115,20 +109,12 @@ export const SubmissionsClient: React.FC = () => {
           className="border border-gray-200 rounded text-sm font-medium text-gray-700 bg-white px-3 py-1.5 focus:outline-none focus:border-gray-400"
         >
           <option value="">All Education Levels</option>
-          {educations.map((ex) => (
-            <option key={ex as string} value={ex as string}>
-              {ex as string}
+          {educationsList.map((ex) => (
+            <option key={ex} value={ex}>
+              {ex}
             </option>
           ))}
         </select>
-        <div className="flex items-center border border-gray-200 rounded px-2">
-          <input
-            value={professionFilter}
-            onChange={(e) => setProfessionFilter(e.target.value)}
-            placeholder="Filter by profession (e.g. Engineer, Student)"
-            className="text-sm px-2 py-1 outline-none"
-          />
-        </div>
       </div>
 
       <div className="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
@@ -154,9 +140,6 @@ export const SubmissionsClient: React.FC = () => {
                   EDUCATION
                 </th>
                 <th className="px-6 py-4 font-bold text-gray-500 text-xs tracking-wider">
-                  PROFESSION
-                </th>
-                <th className="px-6 py-4 font-bold text-gray-500 text-xs tracking-wider">
                   PURPOSE
                 </th>
                 <th className="px-6 py-4 font-bold text-gray-500 text-xs tracking-wider">
@@ -168,7 +151,7 @@ export const SubmissionsClient: React.FC = () => {
               {loading ? (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={5}
                     className="px-6 py-8 text-center text-gray-500 font-medium"
                   >
                     Loading data...
@@ -177,7 +160,7 @@ export const SubmissionsClient: React.FC = () => {
               ) : filtered.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={5}
                     className="px-6 py-8 text-center text-gray-500 font-medium"
                   >
                     No users found
@@ -202,11 +185,6 @@ export const SubmissionsClient: React.FC = () => {
                     </td>
                     <td className="px-6 py-4 text-gray-600">
                       <div className="text-[13px]">{d.education || "-"}</div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-full">
-                        {d.profession || "Other"}
-                      </span>
                     </td>
                     <td className="px-6 py-4 text-gray-600">
                       <span className="text-[13px]">{d.purpose || "-"}</span>
