@@ -1,12 +1,7 @@
 "use client";
 import React from "react";
 import { usePathname } from "next/navigation";
-import {
-  HomeIcon,
-  UsersIcon,
-  FileTextIcon,
-  LogOutIcon,
-} from "@/components/ui/Icons";
+import { HomeIcon, UsersIcon, LogOutIcon } from "@/components/ui/Icons";
 
 export const Sidebar: React.FC = () => {
   const pathname = usePathname();
@@ -18,14 +13,9 @@ export const Sidebar: React.FC = () => {
       icon: <HomeIcon className="w-5 h-5" />,
     },
     {
-      name: "Registered Users",
+      name: "User Responses",
       href: "/admin/submissions",
       icon: <UsersIcon className="w-5 h-5" />,
-    },
-    {
-      name: "User Responses",
-      href: "/admin/responses",
-      icon: <FileTextIcon className="w-5 h-5" />,
     },
   ];
 
@@ -33,7 +23,7 @@ export const Sidebar: React.FC = () => {
     <aside className="w-[260px] h-screen bg-white text-black flex flex-col border-r border-gray-200 shrink-0">
       <div className="px-6 py-6 border-b border-gray-200">
         <div className="text-[22px] font-bold text-black tracking-tight">
-          Water Mark
+          Devzey
         </div>
       </div>
 
@@ -41,7 +31,7 @@ export const Sidebar: React.FC = () => {
         {navItems.map((item) => {
           const isActive =
             pathname === item.href ||
-            (item.name === "Registered Users" &&
+            (item.name === "User Responses" &&
               pathname?.includes("/admin/submissions"));
           return (
             <a key={item.name} href={item.href} className="no-underline">
