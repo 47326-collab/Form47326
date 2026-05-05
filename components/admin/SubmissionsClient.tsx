@@ -8,6 +8,7 @@ export const SubmissionsClient: React.FC = () => {
   const [search, setSearch] = useState("");
   const [educationFilter, setEducationFilter] = useState("");
   const [todayOnly, setTodayOnly] = useState(false);
+  const [selected, setSelected] = useState<any | null>(null);
 
   useEffect(() => {
     setLoading(true);
@@ -115,6 +116,16 @@ export const SubmissionsClient: React.FC = () => {
             </option>
           ))}
         </select>
+        <button
+          onClick={() => {
+            setEducationFilter("");
+            setTodayOnly(false);
+            setSearch("");
+          }}
+          className="text-sm bg-white border border-gray-200 px-3 py-1 rounded hover:bg-gray-50"
+        >
+          Reset
+        </button>
       </div>
 
       <div className="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
@@ -173,12 +184,12 @@ export const SubmissionsClient: React.FC = () => {
                     className="hover:bg-gray-50 transition-colors group"
                   >
                     <td className="px-6 py-4">
-                      <a
-                        href={`/admin/submissions/${d._id}`}
-                        className="font-bold text-black no-underline block tracking-tight"
+                      <button
+                        onClick={() => setSelected(d)}
+                        className="font-bold text-black block tracking-tight text-left"
                       >
                         {d.fullName || "N/A"}
-                      </a>
+                      </button>
                     </td>
                     <td className="px-6 py-4 text-gray-600 font-medium">
                       {d.email}
@@ -208,6 +219,107 @@ export const SubmissionsClient: React.FC = () => {
           </table>
         </div>
       </div>
+      {selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setSelected(null)}
+          />
+          <div className="relative bg-white rounded-lg shadow-lg w-[90vw] h-[90vh] overflow-auto z-60">
+            <div className="flex items-center justify-between px-6 py-4 border-b">
+              <h3 className="text-lg font-bold">Full Response</h3>
+              <div className="flex items-center gap-2">
+                <a
+                  href={`/admin/submissions/${selected._id}`}
+                  className="text-sm text-gray-600 underline"
+                >
+                  Open full page
+                </a>
+                <button
+                  onClick={() => setSelected(null)}
+                  className="text-sm bg-white border px-3 py-1 rounded"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <div className="p-6 grid grid-cols-2 gap-6">
+              <div>
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Full Name
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.fullName || "-"}
+                </div>
+
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Email
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.email || "-"}
+                </div>
+
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Education
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.education || "-"}
+                </div>
+
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Profession
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.profession || "-"}
+                </div>
+
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Purpose
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.purpose || "-"}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Interest
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {selected.interest_admission && selected.interest_sourcing
+                    ? "Both"
+                    : selected.interest_admission
+                      ? "Admission"
+                      : selected.interest_sourcing
+                        ? "Sourcing"
+                        : "None"}
+                </div>
+
+                <div className="text-xs text-gray-500 mb-1 font-medium">
+                  Submitted At
+                </div>
+                <div className="font-semibold text-[15px] mb-3">
+                  {new Date(selected.createdAt).toLocaleString()}
+                </div>
+
+                {selected.fileUrl && (
+                  <div>
+                    <div className="text-xs text-gray-500 mb-2 font-medium">
+                      Uploaded Screenshot
+                    </div>
+                    <div className="border rounded p-2 bg-[#f9fafb] flex justify-center">
+                      <img
+                        src={selected.fileUrl}
+                        alt="screenshot"
+                        className="max-h-[60vh] object-contain"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
