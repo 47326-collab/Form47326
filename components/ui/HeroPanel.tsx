@@ -71,16 +71,8 @@ export const HeroPanel: React.FC = () => {
       {/* Footer */}
       <footer className="relative z-10 mt-12 pt-6 border-t border-white/10">
         <p className="text-[12px] text-white/38 leading-[1.65]">
-          Submissions are handled securely via{" "}
-          <a
-            href="https://formspree.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#c8a84e] no-underline hover:underline"
-          >
-            Formspree
-          </a>
-          . Your information is never shared with third parties.
+          Submissions are handled securely. Your information is never shared
+          with third parties.
         </p>
       </footer>
     </section>

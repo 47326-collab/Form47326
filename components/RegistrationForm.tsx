@@ -21,6 +21,7 @@ const EDUCATION_OPTIONS = [
 ];
 
 const PAYMENT_INFO: PaymentInfo[] = [
+  { label: "Amount", value: "PKR 990" },
   { label: "Name", value: "NAZIA QADIR" },
   { label: "Bank", value: "Allied Bank" },
   {

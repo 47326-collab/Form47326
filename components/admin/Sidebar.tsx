@@ -23,7 +23,7 @@ export const Sidebar: React.FC = () => {
     <aside className="w-[260px] h-screen bg-white text-black flex flex-col border-r border-gray-200 shrink-0">
       <div className="px-6 py-6 border-b border-gray-200">
         <div className="text-[22px] font-bold text-black tracking-tight">
-          Devzey
+          SK Global
         </div>
       </div>
 
